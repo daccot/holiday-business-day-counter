@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "日本の祝日・営業日カウンター",
+  "version": "0.1.0",
+  "description": "選択した日付を起点に、土日祝を除いた営業日計算を行うChrome拡張機能です。",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "日本の祝日・営業日カウンター",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "data/holidays.js",
+        "lib/holiday-db.js",
+        "lib/business-calc.js",
+        "content/date-parser.js",
+        "content/popup-ui.js",
+        "content/content-script.js"
+      ],
+      "css": [
+        "styles/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

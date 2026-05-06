@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- このファイルはChrome Web Store申請用のプライバシーポリシーを定義する。 -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プライバシーポリシー | 日本の祝日・営業日カウンター</title>
+  <style>
+    body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; margin: 40px auto; max-width: 860px; padding: 0 16px; line-height: 1.8; color: #0f172a; }
+    h1, h2 { color: #1d4ed8; }
+    code { background: #eff6ff; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>プライバシーポリシー</h1>
+  <p>「日本の祝日・営業日カウンター」は、ユーザーのプライバシーを尊重し、個人情報の収集・送信を行いません。</p>
+
+  <h2>データ処理について</h2>
+  <p>本拡張機能は完全ローカル処理で動作します。Webページ上で選択したテキスト、入力した日付、計算結果は外部サーバーへ送信されません。</p>
+
+  <h2>保存される情報</h2>
+  <p>以下の情報のみ、ユーザー端末内の <code>chrome.storage.local</code> に保存されます。</p>
+  <ul>
+    <li>カスタム休業日</li>
+    <li>計算履歴</li>
+    <li>通知設定情報</li>
+  </ul>
+  <p>これらの情報はブラウザ内にのみ保存され、開発者や第三者へ送信されることはありません。</p>
+
+  <h2>使用権限と用途</h2>
+  <ul>
+    <li><code>contextMenus</code>: 選択テキストから右クリックで営業日計算を実行するために使用します。</li>
+    <li><code>storage</code>: カスタム休業日、履歴、通知設定を端末内に保存するために使用します。</li>
+    <li><code>alarms</code>: 指定日時に通知を行うために使用します。</li>
+    <li><code>notifications</code>: 計算結果に関する通知を表示するために使用します。</li>
+    <li><code>host_permissions &lt;all_urls&gt;</code>: あらゆるWebページ上で日付選択機能を有効にするために使用します。</li>
+  </ul>
+
+  <h2>外部通信について</h2>
+  <p>本拡張機能は、外部API、解析ツール、広告ネットワーク、リモートサーバーへ通信を行いません。</p>
+
+  <h2>お問い合わせ</h2>
+  <p>本ポリシーに関する確認が必要な場合は、配布元の案内に従ってお問い合わせください。</p>
+</body>
+</html>

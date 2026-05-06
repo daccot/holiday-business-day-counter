@@ -1,0 +1,271 @@
+/* このファイルはツールバーポップアップの見た目を定義する。 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  height: 540px;
+  margin: 0;
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+  background: #f3f7fb;
+  color: #0f172a;
+}
+
+body::-webkit-scrollbar,
+.popup-content::-webkit-scrollbar,
+.holiday-list::-webkit-scrollbar,
+.custom-list::-webkit-scrollbar,
+.history-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+body::-webkit-scrollbar-thumb,
+.popup-content::-webkit-scrollbar-thumb,
+.holiday-list::-webkit-scrollbar-thumb,
+.custom-list::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.popup-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.popup-header {
+  padding: 16px 18px 14px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+}
+
+.popup-header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.popup-header p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  opacity: 0.95;
+}
+
+.popup-tabs {
+  display: flex;
+  background: #ffffff;
+  border-bottom: 1px solid #dbe4ef;
+}
+
+.popup-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.popup-tab.is-active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+.popup-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+.panel-card {
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.panel-card + .panel-card {
+  margin-top: 14px;
+}
+
+.panel-card h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field,
+.inline-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span,
+.inline-field span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field input,
+.field select,
+.inline-field select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 13px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.checkbox-field {
+  justify-content: flex-end;
+}
+
+.checkbox-field input {
+  margin-right: 8px;
+}
+
+.toggle-group {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.toggle-button {
+  border: none;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle-button.is-active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.action-row,
+.notify-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.notify-row {
+  align-items: flex-end;
+}
+
+.primary-button,
+.secondary-button {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.secondary-button {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.result-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.result-main {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.result-sub,
+.result-skips,
+.holiday-item-meta,
+.history-item-meta,
+.custom-item-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.holiday-list,
+.custom-list,
+.history-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.holiday-item,
+.custom-item,
+.history-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5edf5;
+}
+
+.holiday-item:last-child,
+.custom-item:last-child,
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.holiday-item-title,
+.custom-item-title,
+.history-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.status-bar {
+  min-height: 28px;
+  padding: 8px 14px 10px;
+  font-size: 12px;
+  color: #2563eb;
+  background: #ffffff;
+  border-top: 1px solid #dbe4ef;
+}

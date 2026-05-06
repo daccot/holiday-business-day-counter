@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- このファイルはブラウザツールバー用ポップアップの画面構成を定義する。 -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本の祝日・営業日カウンター</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <h1>日本の祝日・営業日カウンター</h1>
+      <p>営業日計算と祝日確認をすばやく行えます。</p>
+    </header>
+
+    <nav class="popup-tabs" aria-label="機能タブ">
+      <button type="button" class="popup-tab is-active" data-tab="calc">計算</button>
+      <button type="button" class="popup-tab" data-tab="holidays">祝日</button>
+      <button type="button" class="popup-tab" data-tab="settings">設定</button>
+    </nav>
+
+    <main class="popup-content">
+      <section class="tab-panel is-active" data-panel="calc">
+        <section class="panel-card">
+          <h2>営業日計算</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span>起点日</span>
+              <input type="date" id="calc-start-date">
+            </label>
+            <div class="field">
+              <span>計算方向</span>
+              <div class="toggle-group" id="direction-toggle">
+                <button type="button" class="toggle-button is-active" data-direction="1">後</button>
+                <button type="button" class="toggle-button" data-direction="-1">前</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>営業日数</span>
+              <input type="number" id="calc-business-days" min="1" max="365" value="5">
+            </label>
+            <label class="field checkbox-field">
+              <input type="checkbox" id="calc-include-start">
+              <span>起点日を含める</span>
+            </label>
+          </div>
+          <div class="action-row">
+            <button type="button" class="primary-button" id="calc-run-button">計算する</button>
+            <button type="button" class="secondary-button" id="calc-copy-button">結果をコピー</button>
+          </div>
+          <div class="result-box" id="calc-result-box">
+            <div class="result-main">計算結果はここに表示されます。</div>
+            <div class="result-sub"></div>
+            <div class="result-skips"></div>
+          </div>
+          <div class="notify-row">
+            <label class="field">
+              <span>通知日時</span>
+              <input type="datetime-local" id="notify-datetime">
+            </label>
+            <button type="button" class="secondary-button" id="notify-button">通知を設定</button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h2>営業日数の逆算</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span>開始日</span>
+              <input type="date" id="count-start-date">
+            </label>
+            <label class="field">
+              <span>終了日</span>
+              <input type="date" id="count-end-date">
+            </label>
+          </div>
+          <div class="action-row">
+            <button type="button" class="primary-button" id="count-run-button">営業日数を計算</button>
+          </div>
+          <div class="result-box" id="count-result-box">
+            <div class="result-main">営業日数はここに表示されます。</div>
+            <div class="result-sub"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="holidays">
+        <section class="panel-card">
+          <div class="section-header">
+            <h2>祝日一覧</h2>
+            <label class="inline-field">
+              <span>年</span>
+              <select id="holiday-year-select"></select>
+            </label>
+          </div>
+          <div class="holiday-list" id="holiday-list"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="settings">
+        <section class="panel-card">
+          <h2>カスタム休業日</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span>日付</span>
+              <input type="date" id="custom-holiday-date">
+            </label>
+            <label class="field">
+              <span>名称</span>
+              <input type="text" id="custom-holiday-name" maxlength="50" placeholder="例: 社内休業日">
+            </label>
+          </div>
+          <div class="action-row">
+            <button type="button" class="primary-button" id="custom-holiday-add-button">追加する</button>
+          </div>
+          <div class="custom-list" id="custom-holiday-list"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="section-header">
+            <h2>計算履歴</h2>
+            <button type="button" class="secondary-button" id="history-clear-button">履歴をクリア</button>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="status-bar" id="status-bar" aria-live="polite"></div>
+  </div>
+
+  <script src="../data/holidays.js"></script>
+  <script src="../lib/holiday-db.js"></script>
+  <script src="../lib/business-calc.js"></script>
+  <script src="./popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* このファイルはインライン営業日ポップアップの見た目を定義する。 */
+#biz-day-popup {
+  position: absolute;
+  z-index: 2147483647;
+  width: 320px;
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+  color: #111827;
+  animation: biz-day-popup-fade-in 0.2s ease-out;
+}
+
+#biz-day-popup .biz-day-card {
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+}
+
+#biz-day-popup .biz-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+}
+
+#biz-day-popup .biz-day-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#biz-day-popup .biz-day-close {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+#biz-day-popup .biz-day-body {
+  padding: 14px;
+}
+
+#biz-day-popup .biz-day-section + .biz-day-section {
+  margin-top: 12px;
+}
+
+#biz-day-popup .biz-day-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+#biz-day-popup .biz-day-select,
+#biz-day-popup .biz-day-number,
+#biz-day-popup .biz-day-static {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  padding: 9px 10px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+#biz-day-popup .biz-day-static {
+  background: #f9fafb;
+}
+
+#biz-day-popup .biz-day-controls {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+#biz-day-popup .biz-day-direction {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#biz-day-popup .biz-day-direction.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+#biz-day-popup .biz-day-number {
+  min-width: 0;
+}
+
+#biz-day-popup .biz-day-unit {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+#biz-day-popup .biz-day-option-row {
+  margin-top: 12px;
+}
+
+#biz-day-popup .biz-day-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #374151;
+}
+
+#biz-day-popup .biz-day-result {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+#biz-day-popup .biz-day-result-date {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+#biz-day-popup .biz-day-result-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+#biz-day-popup .biz-day-skip-list {
+  margin-top: 10px;
+}
+
+#biz-day-popup .biz-day-skip-title {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+#biz-day-popup .biz-day-skip-item,
+#biz-day-popup .biz-day-skip-empty,
+#biz-day-popup .biz-day-skip-more {
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+#biz-day-popup .biz-day-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#biz-day-popup .biz-day-action {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+  padding: 9px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#biz-day-popup .biz-day-action:hover,
+#biz-day-popup .biz-day-close:hover,
+#biz-day-popup .biz-day-direction:hover {
+  filter: brightness(0.98);
+}
+
+#biz-day-popup .biz-day-feedback {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #2563eb;
+}
+
+@keyframes biz-day-popup-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #biz-day-popup {
+    color: #e5e7eb;
+  }
+
+  #biz-day-popup .biz-day-card {
+    background: #111827;
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  #biz-day-popup .biz-day-label,
+  #biz-day-popup .biz-day-unit,
+  #biz-day-popup .biz-day-checkbox,
+  #biz-day-popup .biz-day-result-meta,
+  #biz-day-popup .biz-day-skip-item,
+  #biz-day-popup .biz-day-skip-empty,
+  #biz-day-popup .biz-day-skip-more {
+    color: #cbd5e1;
+  }
+
+  #biz-day-popup .biz-day-select,
+  #biz-day-popup .biz-day-number,
+  #biz-day-popup .biz-day-static,
+  #biz-day-popup .biz-day-action {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+  }
+
+  #biz-day-popup .biz-day-static,
+  #biz-day-popup .biz-day-result {
+    background: #0f172a;
+    border-color: #334155;
+  }
+
+  #biz-day-popup .biz-day-direction {
+    background: #1e3a8a;
+    color: #dbeafe;
+    border-color: #3b82f6;
+  }
+
+  #biz-day-popup .biz-day-direction.is-active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  #biz-day-popup .biz-day-result-date,
+  #biz-day-popup .biz-day-skip-title {
+    color: #f9fafb;
+  }
+
+  #biz-day-popup .biz-day-feedback {
+    color: #93c5fd;
+  }
+}
